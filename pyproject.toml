@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brazil-trade-intelligence"
+version = "0.1.0"
+description = "Brazilian Foreign Trade Data Warehouse & Analytical SQL Platform built on MDIC Comex Stat open data."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "José David Matias Sousa" }
+]
+dependencies = [
+  "httpx>=0.27.0",
+  "psycopg[binary]>=3.2.0",
+  "python-dotenv>=1.0.1",
+  "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.8.0",
+  "sqlfluff>=3.2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.sqlfluff.core]
+dialect = "postgres"
+max_line_length = 100
+exclude_rules = ["LT05"]
+
+[tool.sqlfluff.indentation]
+indent_unit = "space"
+tab_space_size = 4
